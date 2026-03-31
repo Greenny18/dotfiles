@@ -1,0 +1,55 @@
+# Перенос строки
+add_newline = true
+
+# Порядок блоков (убрал лишние слеши и скобки)
+format = """
+[](#8dcff1)\
+$os\
+$username\
+[](bg:#b5cad6 fg:#8dcff1)\
+$directory\
+[](fg:#b5cad6 bg:#c8c2ea)\
+$git_branch\
+$git_status\
+[](fg:#c8c2ea bg:#40484c)\
+$python\
+$rust\
+$nodejs\
+[](fg:#40484c bg:#0f1417)\
+$time\
+[ ](fg:#0f1417)\
+\n$character"""
+
+[os]
+disabled = false
+style = "bg:#8dcff1 fg:#003547"
+
+[username]
+show_always = true
+style_user = "bg:#8dcff1 fg:#003547"
+format = "[$user]($style)"
+
+[directory]
+style = "bg:#b5cad6 fg:#1f333d"
+format = "[ $path ]($style)"
+truncation_length = 3
+
+[git_branch]
+symbol = " "
+style = "bg:#c8c2ea fg:#302c4c"
+format = "[ $symbol $branch ]($style)"
+
+[git_status]
+style = "bg:#c8c2ea fg:#302c4c"
+format = "[$all_status$ahead_behind]($style)"
+
+[time]
+disabled = false
+time_format = "%R" 
+style = "bg:#0f1417 fg:#dfe3e7"
+# ГЛАВНЫЙ ФИКС ТУТ: Убрали двойные [[ ]] и лишние переменные
+format = "[ 󱑒 $time ]($style)"
+
+[character]
+success_symbol = "[➜](bold #8dcff1)"
+error_symbol = "[➜](bold #ffb4ab)"

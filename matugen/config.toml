@@ -1,0 +1,19 @@
+[config]
+reload_apps = true
+
+[templates.waybar]
+input_path  = "~/.config/matugen/templates/waybar.css"
+output_path = "~/.cache/matugen/waybar.css"
+post_hook   = "pkill -SIGUSR2 waybar"
+
+[templates.rofi]
+input_path  = "~/.config/matugen/templates/rofi.css"
+output_path = "~/.cache/matugen/rofi.rasi"
+
+[templates.wlogout]
+input_path = "~/.config/matugen/templates/wlogout.css" # где лежит шаблон
+output_path = "~/.cache/matugen/wlogout.css"          # куда сохранять
+
+[templates.starship]
+input_path = "~/.config/matugen/templates/starship.toml"
+output_path = "~/.config/starship.toml"

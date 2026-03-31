@@ -1,0 +1,27 @@
+@import "../../.cache/matugen/wlogout.css";
+
+window {
+    background-color: rgba(0, 0, 0, 0.1); /* Прозрачность для блюра Hyprland */
+}
+
+button {
+    background-color: rgba(30, 30, 46, 0.5);
+    color: @text;
+    border: 2px solid @accent;
+    border-radius: 20px;
+    margin: 10px;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 25%;
+}
+
+button:hover {
+    background-color: @accent;
+    color: @base;
+}
+
+/* Пути к иконкам (проверь, что они есть в этой папке) */
+#lock { background-image: image(url("/usr/share/wlogout/icons/lock.png")); }
+#logout { background-image: image(url("/usr/share/wlogout/icons/logout.png")); }
+#shutdown { background-image: image(url("/usr/share/wlogout/icons/shutdown.png")); }
+#reboot { background-image: image(url("/usr/share/wlogout/icons/reboot.png")); }

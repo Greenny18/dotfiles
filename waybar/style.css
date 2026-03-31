@@ -1,0 +1,77 @@
+@import "/home/atlanthis/.cache/matugen/waybar.css";
+
+
+* {
+    font-family: "JetBrains Mono", "Roboto", sans-serif;
+    font-size: 13px;
+    border: none;
+    border-radius: 0;
+}
+
+window#waybar, #waybar {
+    background: transparent;
+    border-bottom: none;
+}
+
+#workspaces,
+#clock,
+#cpu,
+#memory,
+#pulseaudio,
+#language,
+#window,
+#tray,
+#network,
+#bluetooth {
+    background-color: @base;    /* ЦВЕТ ИЗ MATUGEN */
+    border: 1.5px solid @accent;  /* ЦВЕТ ИЗ MATUGEN */
+    color: @text;               /* ЦВЕТ ИЗ MATUGEN */
+    border-radius: 20px;
+    margin: 1px 4px;
+    padding: 0px 12px;
+}
+
+#workspaces button {
+    padding: 0 12px;
+    margin: 2px 1px;
+    min-height: 0;
+    border-radius: 15px;
+    color: @text;
+    transition: all 0.3s ease;
+    background: transparent;
+}
+
+/* Активный воркспейс */
+#workspaces button.active {
+    background-color: @accent;  /* ЦВЕТ ИЗ MATUGEN */
+    color: @base;               /* ЦВЕТ ИЗ MATUGEN (для контраста) */
+}
+
+/* Срочный воркспейс (красный акцент, можно оставить статичным или заменить) */
+#workspaces button.urgent {
+    background-color: #f38ba8;
+    color: #11111b;
+}
+
+#workspaces button:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+#clock {
+    font-weight: bold;
+}
+#custom-lock,
+#custom-power {
+    background-color: @base;
+    border: 2px solid @accent;
+    color: @accent;
+    border-radius: 20px;
+    margin: 1px 4px;
+    padding: 0px 12px;
+    font-size: 14px;
+}
+
+#custom-power {
+    color: @error;
+    border-color: @error;
+}

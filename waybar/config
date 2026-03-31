@@ -1,0 +1,78 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 24,
+    "modules-left": ["hyprland/window"],
+    "modules-center": ["hyprland/workspaces", "clock"],
+    "modules-right": ["hyprland/language", "cpu", "memory", "pulseaudio","bluetooth","network","tray", "custom/lock", "custom/power"],
+    "hyprland/workspaces": {
+        "format": "{name}",
+        "on-click": "activate",
+        "all-outputs": true,
+        "sort-by-number": true
+    },
+    "clock": {
+        "format": "{:%H:%M  %a, %b  %d}",
+        "tooltip-format": "<tt>{calendar}</tt>"
+    },
+    "cpu": {
+        "format": "CPU: {usage}%",
+        "interval": 2
+    },
+    "memory": {
+        "format": "RAM: {percentage}%",
+        "interval": 2
+    },
+    "pulseaudio": {
+        "format": "VOL: {volume}%",
+        "on-click": "pavucontrol"
+    },
+    "tray": {
+        "spacing": 10
+    },
+    "hyprland/language": {
+        "format": "{}",
+        "format-en": "EN",
+        "format-ru": "RU",
+        "on-click": "hyprctl switchxkblayout all next"
+    },
+    "hyprland/window": {
+        "format": "󱂬 {title}",
+        "separate-outputs": true,
+        "rewrite": {
+            "(.*) — Mozilla Firefox": "Firefox ",
+            "(.*) - micro": "Micro 󰷈"
+        },
+        "max-length": 50
+    },
+    "custom/lock": {
+        "format": "󰌾",
+        "on-click": "hyprlock",
+        "tooltip": false
+    },
+   "custom/power": {
+        "format": "",
+        "on-click": "wlogout -b 2 -c 0 -p layer-shell",
+        "tooltip": false
+    },
+    "bluetooth": {
+        "format": " {status}",
+        "format-connected": " {device_alias}",
+        "format-connected-battery": " {device_alias} {device_battery_percentage}%",
+        "tooltip-format": "{controller_alias}\t{controller_address}\n\n{num_connections} connected",
+        "tooltip-format-connected": "{controller_alias}\t{controller_address}\n\n{num_connections} connected\n\n{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}\t{device_address}",
+        "tooltip-format-enumerate-connected-battery": "{device_alias}\t{device_address}\t{device_battery_percentage}%",
+        "on-click": "blueman-manager"
+    },
+    
+    "network": {
+        "format-wifi": "  {essid}",
+        "format-ethernet": "󰈀  {ipaddr}",
+        "format-linked": "{ifname} (No IP) 󰈀",
+        "format-disconnected": "⚠ Disconnected",
+        "format-alt": "{ifname}: {ipaddr}/{cidr}",
+        "tooltip-format": "{ifname} via {gwaddr} 󰊄",
+        "on-click": "nm-connection-editor"
+    },
+}

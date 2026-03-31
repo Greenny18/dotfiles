@@ -1,0 +1,55 @@
+# Перенос строки
+add_newline = true
+
+# Порядок блоков (убрал лишние слеши и скобки)
+format = """
+[]({{colors.primary.default.hex}})\
+$os\
+$username\
+[](bg:{{colors.secondary.default.hex}} fg:{{colors.primary.default.hex}})\
+$directory\
+[](fg:{{colors.secondary.default.hex}} bg:{{colors.tertiary.default.hex}})\
+$git_branch\
+$git_status\
+[](fg:{{colors.tertiary.default.hex}} bg:{{colors.surface_variant.default.hex}})\
+$python\
+$rust\
+$nodejs\
+[](fg:{{colors.surface_variant.default.hex}} bg:{{colors.surface.default.hex}})\
+$time\
+[ ](fg:{{colors.surface.default.hex}})\
+\n$character"""
+
+[os]
+disabled = false
+style = "bg:{{colors.primary.default.hex}} fg:{{colors.on_primary.default.hex}}"
+
+[username]
+show_always = true
+style_user = "bg:{{colors.primary.default.hex}} fg:{{colors.on_primary.default.hex}}"
+format = "[$user]($style)"
+
+[directory]
+style = "bg:{{colors.secondary.default.hex}} fg:{{colors.on_secondary.default.hex}}"
+format = "[ $path ]($style)"
+truncation_length = 3
+
+[git_branch]
+symbol = " "
+style = "bg:{{colors.tertiary.default.hex}} fg:{{colors.on_tertiary.default.hex}}"
+format = "[ $symbol $branch ]($style)"
+
+[git_status]
+style = "bg:{{colors.tertiary.default.hex}} fg:{{colors.on_tertiary.default.hex}}"
+format = "[$all_status$ahead_behind]($style)"
+
+[time]
+disabled = false
+time_format = "%R" 
+style = "bg:{{colors.surface.default.hex}} fg:{{colors.on_surface.default.hex}}"
+# ГЛАВНЫЙ ФИКС ТУТ: Убрали двойные [[ ]] и лишние переменные
+format = "[ 󱑒 $time ]($style)"
+
+[character]
+success_symbol = "[➜](bold {{colors.primary.default.hex}})"
+error_symbol = "[➜](bold {{colors.error.default.hex}})"
